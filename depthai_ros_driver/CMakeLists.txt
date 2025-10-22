@@ -21,6 +21,25 @@ find_package(ament_cmake_auto REQUIRED)
 find_package(backward_ros REQUIRED)
 ament_auto_find_build_dependencies()
 
+set(dependencies
+    camera_info_manager
+    cv_bridge
+    depthai_bridge
+    depthai_ros_msgs
+    diagnostic_msgs
+    diagnostic_updater
+    ffmpeg_image_transport_msgs
+    geometry_msgs
+    image_transport
+    nav_msgs
+    pluginlib
+    rclcpp
+    rclcpp_components
+    sensor_msgs
+    std_srvs
+    tf2_ros
+)
+
 set(COMMON_DEPS
 ${camera_info_manager_TARGETS}
 cv_bridge::cv_bridge
@@ -163,7 +182,7 @@ ament_export_include_directories(include)
 
 ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)
 ament_export_libraries(${PROJECT_NAME})
-ament_export_dependencies(${COMMON_DEPS} ${SENSOR_DEPS} ${NN_DEPS} ${CAM_DEPS})
+ament_export_dependencies(${dependencies})
 
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 
